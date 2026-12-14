@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-141425-C97B-InfiniteUlamGreedyPrimeSequenceExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136",
+      "source": {
+        "revision": "7d90c5b979e0f07446a84f106f16a0ea4b9ea6d0",
+        "path": "README.md",
+        "sha256": "50947c17990ae7493c2a0e42945d16d02c3d9d555892160e9b0bd3dff81b6844",
+        "authors": [
+          "Stanisław Ulam"
+        ],
+        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, existence question for some finite seed. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，关于某组有限种子能否无限延拓的问句。",
+        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with a nonempty finite set of primes, listed in increasing order as $q_1<\\cdots<q_m$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs there a finite seed for which the sequence is infinite?",
+          "title": "Existence of an infinite Ulam greedy prime sequence",
+          "value": "A precise least-prime rule separates the question of an infinite extension for some seed from the independent question about the seed consisting of three and five. It also preserves the possibility that a particular seed stops."
+        },
+        "zh": {
+          "statement": "给定一个非空有限素数集，按递增顺序写成 $q_1<\\cdots<q_m$。对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。若不存在这样的素数，过程便停止。\n\n是否存在一组有限种子，使所得序列无穷？",
+          "title": "无穷乌拉姆贪心素数序列的存在性",
+          "value": "精确写出最小素数规则后，可以分别研究某组种子是否可无限延拓，以及以 3 和 5 为种子是否可无限延拓，也能准确描述某组种子何时停止。"
+        }
+      }
+    }
+  }
 }
