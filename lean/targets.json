@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136",
-      "source": {
-        "revision": "338e07a14696032f171b7fc0e9ffceb9ff3fed61",
-        "path": "README.md",
-        "sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7",
-        "authors": [
-          "Stanisław Ulam"
-        ],
-        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, existence question for some finite seed. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，关于某组有限种子能否无限延拓的问句。",
-        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。"
-      },
       "reading": {
         "en": {
           "statement": "Start with a nonempty finite set of primes, listed in increasing order as $q_1<\\cdots<q_m$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs there a finite seed for which the sequence is infinite?",
@@ -35,7 +23,43 @@
           "title": "无穷乌拉姆贪心素数序列的存在性",
           "value": "精确写出最小素数规则后，可以分别研究某组种子是否可无限延拓，以及以 3 和 5 为种子是否可无限延拓，也能准确描述某组种子何时停止。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 排除。m=1 无首步候选。3、5 立即产生 7，3、7 仅有合数 9 因而停止。宽规则在后一例额外允许素数 13。",
+        "correspondence": {
+          "conclusion": "存在长度 m 与全函数 q，使种子条件以及每个位置的递推同时成立，等价于存在一组可无限延拓的种子。",
+          "correspondence": "一基新项 qₙ₊₁ 对应零基 q(t)，其中 t=n。原书的 qₖ₊₁ 与 n>m 按同页 3、5 后立刻得到 7 的实例统一为 qₙ₊₁、n≥m。此前各项为素数，保证 Lean 的候选严格大于末项条件自动满足。",
+          "definitions": "Q 表示为严格递增的素数前缀，Q* 表示为全函数 q。到达新位置 t 时，候选是形如 q(t−1)+q(i)−1 且 i<t−1 的素数，IsLeast 给出归属及最小性。",
+          "hypotheses": "前缀非空且有限，各项为素数并严格递增。长为 m 的种子在零基 t=m 首次追加，使用任一严格早于上一项的下标。",
+          "reviewer": "site-review-zormRiovvvHfPPpgzYy5ZVTE2Fo0q9gbMDHQzHqobgE",
+          "scope": "涵盖原书的一般存在性问句。固定种子 3、5 的正向结果会蕴含一般存在性，固定种子的否定则不解决一般问题。前一段反复加入三个不同素数之和的题有另一套规则。",
+          "source_statement": "1980 年原书印本第 94 页第二个归于 Ulam 的问题，以 “Starting with a set of primes” 起头，冻结的是 “Is there a choice of Q so that Q* is infinite?”。"
+        },
+        "dependencies": "Lean 文件直接导入 Mathlib，依赖 Nat.Prime、IsLeast 及自然数算术顺序。固定 Formal Conjectures 472 用于比较范围，论证以 1980 年印本为原始依据。",
+        "domains": "m、t、i、r 及序列值都属于自然数。种子由有限前缀表示，序列定义域为全部自然数，索引的零基变换保留严格边界。",
+        "evidence": {
+          "audit_sha256": "7c0dc1a962a635116aba11a3715d2ac82b443ec97a4cc8e1ec1e4a0d1dfbd854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be5bcf4574a95af01c37753c5604b118ede2d426e53c71dd3759409c9b9ddd73"
+        },
+        "nonvacuity": "种子条件可由 3、5 满足，最小选择实际确定多步。一个合法种子也可能停止，全函数条件禁止用不合格项越过停止点。",
+        "preparer": "site-publication-338e07a14696032f171b7fc0e9ffceb9ff3fed61",
+        "reviewer": "site-review-zormRiovvvHfPPpgzYy5ZVTE2Fo0q9gbMDHQzHqobgE",
+        "source_sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7",
+        "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136"
+      },
+      "source": {
+        "authors": [
+          "Stanisław Ulam"
+        ],
+        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, existence question for some finite seed. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，关于某组有限种子能否无限延拓的问句。",
+        "path": "README.md",
+        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。",
+        "revision": "338e07a14696032f171b7fc0e9ffceb9ff3fed61",
+        "sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7"
+      },
+      "state": "ready",
+      "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136"
     }
   }
 }
