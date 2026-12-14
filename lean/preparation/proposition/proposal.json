@@ -1,0 +1,165 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with a nonempty finite set of primes, listed in increasing order as $q_1<\\cdots<q_m$.",
+      "id": "en-seed",
+      "lean_fragment": "0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$.",
+      "id": "en-greedy-step",
+      "lean_fragment": "Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1\n\n/-- A total extension of the increasing prime seed in positions 0 through m - 1. -/\ndef UlamStrictPrimeExtension (m : ℕ) (q : ℕ → ℕ) : Prop :=\n  0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j) ∧\n    (∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no such prime, the process stops.",
+      "id": "en-stop",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a finite seed for which the sequence is infinite?",
+      "id": "en-infinite-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ m : ℕ, ∃ q : ℕ → ℕ, UlamStrictPrimeExtension m q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed length $m$ is a positive integer.",
+      "id": "en-positive-length",
+      "lean_fragment": "0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scan prints $q_{k+1}$ and $n>m$.",
+      "id": "en-printed-notation",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We use $q_{n+1}$ and start at $n=m$, as in the book’s example where $3,5$ immediately gives $7$.",
+      "id": "en-first-step",
+      "lean_fragment": "m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $i$ excludes the current last term.",
+      "id": "en-strict-index",
+      "lean_fragment": "∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "给定一个非空有限素数集，按递增顺序写成 $q_1<\\cdots<q_m$。",
+      "id": "zh-seed",
+      "lean_fragment": "0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。",
+      "id": "zh-greedy-step",
+      "lean_fragment": "Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1\n\n/-- A total extension of the increasing prime seed in positions 0 through m - 1. -/\ndef UlamStrictPrimeExtension (m : ℕ) (q : ℕ → ℕ) : Prop :=\n  0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j) ∧\n    (∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若不存在这样的素数，过程便停止。",
+      "id": "zh-stop",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在一组有限种子，使所得序列无穷？",
+      "id": "zh-infinite-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ m : ℕ, ∃ q : ℕ → ℕ, UlamStrictPrimeExtension m q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "种子长度 $m$ 是正整数。",
+      "id": "zh-positive-length",
+      "lean_fragment": "0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "原书印成 $q_{k+1}$ 和 $n>m$。",
+      "id": "zh-printed-notation",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里写成 $q_{n+1}$，从 $n=m$ 开始，与书中 $3,5$ 立即得到 $7$ 的例子一致。",
+      "id": "zh-first-step",
+      "lean_fragment": "m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标 $i$ 严格小于末项下标。",
+      "id": "zh-strict-index",
+      "lean_fragment": "∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-338e07a14696032f171b7fc0e9ffceb9ff3fed61",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and closed Lean proposition specify the strictly earlier index, the least-prime choice, and a total extension. The first step follows the printed example, and the existential quantifier allows any finite seed.",
+      "credit": "Stanisław Ulam posed the question, as recorded by Paul Erdős and Ronald L. Graham in their 1980 monograph, section 9, printed page 94.",
+      "motivation": "Determine whether the least-prime rule has an infinite run from some finite prime seed. A seed can stop when no eligible prime remains.",
+      "statement": "Start with a nonempty finite set of primes, listed in increasing order as $q_1<\\cdots<q_m$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs there a finite seed for which the sequence is infinite?",
+      "title": "Existence of an infinite Ulam greedy prime sequence"
+    },
+    "zh": {
+      "contribution": "中英题面和闭合 Lean 命题明确规定严格较早的下标、最小素数和全函数延拓。首步依原书示例解释，存在量词允许任选一组有限种子。",
+      "credit": "Stanisław Ulam 提出问题，Paul Erdős 与 Ronald L. Graham 将其记录在 1980 年专著第 9 节印本第 94 页。",
+      "motivation": "研究最小素数规则是否能从某组有限素数种子无限运行。没有合格素数时，给定种子的过程会停止。",
+      "statement": "给定一个非空有限素数集，按递增顺序写成 $q_1<\\cdots<q_m$。对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。若不存在这样的素数，过程便停止。\n\n是否存在一组有限种子，使所得序列无穷？",
+      "title": "无穷乌拉姆贪心素数序列的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-141425-C97B-InfiniteUlamGreedyPrimeSequenceExists",
+  "review_scope": {
+    "boundary_cases": "m=0 排除。m=1 无首步候选。3、5 立即产生 7，3、7 仅有合数 9 因而停止。宽规则在后一例额外允许素数 13。",
+    "correspondence": {
+      "conclusion": "存在长度 m 与全函数 q，使种子条件以及每个位置的递推同时成立，等价于存在一组可无限延拓的种子。",
+      "correspondence": "一基新项 qₙ₊₁ 对应零基 q(t)，其中 t=n。原书的 qₖ₊₁ 与 n>m 按同页 3、5 后立刻得到 7 的实例统一为 qₙ₊₁、n≥m。此前各项为素数，保证 Lean 的候选严格大于末项条件自动满足。",
+      "definitions": "Q 表示为严格递增的素数前缀，Q* 表示为全函数 q。到达新位置 t 时，候选是形如 q(t−1)+q(i)−1 且 i<t−1 的素数，IsLeast 给出归属及最小性。",
+      "hypotheses": "前缀非空且有限，各项为素数并严格递增。长为 m 的种子在零基 t=m 首次追加，使用任一严格早于上一项的下标。",
+      "reviewer": "site-review-zormRiovvvHfPPpgzYy5ZVTE2Fo0q9gbMDHQzHqobgE",
+      "scope": "涵盖原书的一般存在性问句。固定种子 3、5 的正向结果会蕴含一般存在性，固定种子的否定则不解决一般问题。前一段反复加入三个不同素数之和的题有另一套规则。",
+      "source_statement": "1980 年原书印本第 94 页第二个归于 Ulam 的问题，以 “Starting with a set of primes” 起头，冻结的是 “Is there a choice of Q so that Q* is infinite?”。"
+    },
+    "dependencies": "Lean 文件直接导入 Mathlib，依赖 Nat.Prime、IsLeast 及自然数算术顺序。固定 Formal Conjectures 472 用于比较范围，论证以 1980 年印本为原始依据。",
+    "domains": "m、t、i、r 及序列值都属于自然数。种子由有限前缀表示，序列定义域为全部自然数，索引的零基变换保留严格边界。",
+    "nonvacuity": "种子条件可由 3、5 满足，最小选择实际确定多步。一个合法种子也可能停止，全函数条件禁止用不合格项越过停止点。",
+    "preparer": "site-publication-338e07a14696032f171b7fc0e9ffceb9ff3fed61",
+    "reviewer": "site-review-zormRiovvvHfPPpgzYy5ZVTE2Fo0q9gbMDHQzHqobgE",
+    "source_sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7",
+    "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stanisław Ulam"
+    ],
+    "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, existence question for some finite seed. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，关于某组有限种子能否无限延拓的问句。",
+    "path": "README.md",
+    "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。",
+    "revision": "338e07a14696032f171b7fc0e9ffceb9ff3fed61",
+    "sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7"
+  },
+  "source_digest": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7",
+  "sources": {
+    "README.md": {
+      "sha256": "a31af3e40cbf9e5b42660560256daab55864fdca40691a312eda3620177222f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Ulam's rule from Erdős–Graham, § 9, p. 94. Indices start at zero. -/\ndef UlamStrictNextPrime (q : ℕ → ℕ) (t r : ℕ) : Prop :=\n  Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1\n\n/-- A total extension of the increasing prime seed in positions 0 through m - 1. -/\ndef UlamStrictPrimeExtension (m : ℕ) (q : ℕ → ℕ) : Prop :=\n  0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j) ∧\n    (∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))\n\ndef wishpool_target_prop : Prop :=\n  ∃ m : ℕ, ∃ q : ℕ → ℕ, UlamStrictPrimeExtension m q\n",
+    "state": "preparing",
+    "target_digest": "030d9817abe35688b7aaaf036cbee419189b70fadf00f3c5bdb64cde415df136"
+  },
+  "target_id": "proposition"
+}
